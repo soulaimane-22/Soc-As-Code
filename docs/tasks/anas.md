@@ -8,7 +8,7 @@ Tick a box in the same pull request as the work. The order of the steps between 
 
 ## Part 1: it works by hand
 
-- [ ] Confirm `docs/contracts.md` with the team
+- [ ] Review `docs/contracts.md`, correct it if needed, and change its status to "confirmed". **Step 1: the others start after it**
 - [ ] Shuffle in `compose/shuffle/`: version chosen, heap at 1 GB
 - [ ] IRIS in `compose/iris/`, on port 8443
 - [ ] Shuffle workflow with only a webhook

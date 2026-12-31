@@ -8,7 +8,6 @@ Tick a box in the same pull request as the work. The order of the steps between 
 
 ## Part 1: it works by hand
 
-- [ ] Confirm `docs/contracts.md` with the team
 - [ ] `Vagrantfile`: 3 VMs and the `mgmt` and `lab` networks
 - [ ] `LAB_PROFILE` setting: `detection`, `response`, `pipeline`, `full`
 
