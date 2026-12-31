@@ -12,7 +12,7 @@ Tick a box in the same pull request as the work. The order of the steps between 
 - [ ] Shuffle in `compose/shuffle/`: version chosen, heap at 1 GB
 - [ ] IRIS in `compose/iris/`, on port 8443
 - [ ] Shuffle workflow with only a webhook
-- [ ] `<integration>` block in the Wazuh configuration, reviewed by Soulaimane
+- [ ] `<integration>` block in the Wazuh configuration (tell Soulaimane, who owns this folder)
 - [ ] SSH alert received by the Shuffle webhook
 - [ ] RAM and disk measured with all services running
 
@@ -29,7 +29,7 @@ Tick a box in the same pull request as the work. The order of the steps between 
 
 ## Part 3: it repairs itself
 
-- [ ] EICAR rule in `detections/wazuh/`, reviewed by Soulaimane
+- [ ] EICAR rule in `detections/wazuh/` (tell Soulaimane, who owns this folder)
 - [ ] Shuffle workflow: VirusTotal lookup, then a case in IRIS
 - [ ] Workflow exported to `shuffle/`, without any key
 - [ ] Normal traffic script

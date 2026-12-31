@@ -212,7 +212,7 @@ By default, Wazuh and IRIS both want port 443, and Wazuh and Shuffle both want p
 flowchart TD
     A["Pull request on GitHub"] --> B{"CI tests pass?"}
     B -->|"no"| X["Merge blocked"]
-    B -->|"yes"| C["Teammate review, then merge to main"]
+    B -->|"yes"| C["Merge to main (review if asked)"]
     C --> D["deploy.sh starts (every minute)"]
     D --> H0{"HOLD file present?"}
     H0 -->|"yes"| Z["Exit: waiting for a human"]
@@ -483,7 +483,7 @@ Report what you measure, even when it is not perfect.
   Ansible passes every password from the Vault to the containers as environment variables before their first start (check each tool's docs for the exact variable names).
 - Separate limited accounts: one that only reads alerts (test script), one that only creates cases (Shuffle).
 - Two networks and a firewall (section 3.3).
-- `main` protected by GitHub branch protection: no direct push, every change goes through a branch and a pull request, CI must pass and a teammate must review.
+- `main` protected by GitHub branch protection: no direct push, every change goes through a branch and a pull request, and CI must pass. A teammate's review is optional: we ask for it when we are stuck or not sure.
 
 **Threat model (STRIDE), required.** The professor asks for three things: what we protect, who attacks, and from where. `docs/threat-model.md` follows that order.
 
@@ -515,7 +515,7 @@ Report what you measure, even when it is not perfect.
 | Docker socket used by Shuffle | Whoever controls Shuffle controls the whole `soc` VM |
 | Vagrant NAT interface on `attacker` | Lab not isolated from the Internet (section 3.3) |
 
-**4. STRIDE per entry point.** For each entry point, go through the six letters (Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege), write the threats that apply, and the mitigation in place or missing. Example: stolen GitHub account → Tampering → mitigated by branch protection and review; signed commits would make it stronger (bonus).
+**4. STRIDE per entry point.** For each entry point, go through the six letters (Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege), write the threats that apply, and the mitigation in place or missing. Example: stolen GitHub account → Tampering → partly mitigated by branch protection and CI; a mandatory review or signed commits would make it stronger (bonus).
 
 ## 10. Execution plan
 
@@ -579,7 +579,7 @@ Soulaimane and Anas are strong in SOC, Achraf in DevOps. Each person owns whole 
 - **One Ansible role per tool**, not one big `soc` role that everyone edits.
 - **One encrypted secrets file per person:** Git cannot merge two changes to the same encrypted file.
 - **Stand-ins while waiting.** Achraf uses a fake `attacks.sh` that exits 0, 10 or 20. Anas sends a saved sample alert to Shuffle. Until the `Vagrantfile` is ready, Soulaimane and Anas start their tools directly with Docker Compose.
-- **Changes in someone else's folder** go through a pull request reviewed by the owner. Example: Anas needs the EICAR rule and the Shuffle `<integration>` block in the Wazuh files, so Soulaimane reviews them.
+- **Changes in someone else's folder** go through a pull request like any other, and we tell the owner. Example: Anas adds the EICAR rule and the Shuffle `<integration>` block to the Wazuh files, and tells Soulaimane.
 - **Shared formats, agreed before coding starts** in `docs/contracts.md` and changed only when all three agree:
 
 | Format | Written by | Used by |

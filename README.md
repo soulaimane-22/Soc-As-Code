@@ -92,7 +92,9 @@ git commit -m "Add the VirusTotal lookup"
 git push -u origin shuffle/virustotal-lookup
 ```
 
-Then open a pull request on GitHub. A teammate reviews it (the owner, if you changed someone else's folder), the CI tests must pass once they exist, and you merge and delete the branch.
+Then open a pull request on GitHub. The CI tests must pass once they exist, then you merge it yourself and delete the branch.
+
+**A review is optional.** If you are stuck or not sure, ask a teammate to review before you merge. If you change someone else's folder, tell its owner.
 
 Never commit a password, a key or the vault password.
 

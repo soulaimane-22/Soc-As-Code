@@ -1,6 +1,6 @@
 # detections/wazuh
 
-**Owner:** Soulaimane; the EICAR rule is written by Anas and reviewed by Soulaimane
+**Owner:** Soulaimane; the EICAR rule is written by Anas
 
 Custom Wazuh rules.
 
