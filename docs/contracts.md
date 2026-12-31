@@ -2,9 +2,9 @@
 
 These formats connect our three areas. As long as nobody changes them, each person can work alone.
 
-**Rule:** a change to this file needs the agreement of all three.
+**Rule:** once confirmed, a change to this file needs the agreement of all three.
 
-**Status:** draft, to be confirmed by Achraf, Soulaimane and Anas before coding starts.
+**Status:** draft, to be reviewed and confirmed by Anas before coding starts.
 
 ## 1. Machines
 

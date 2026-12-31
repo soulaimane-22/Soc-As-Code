@@ -15,7 +15,7 @@ One SSH attack goes from the attacker to an alert in Wazuh, then to Shuffle.
 
 | Step | Who | Task | Start after | Details | Done |
 |---|---|---|---|---|---|
-| 1 | **Everyone** | Read and confirm the shared formats in [contracts.md](docs/contracts.md) | – | all three files | ⬜ |
+| 1 | Anas | Review and confirm the shared formats in [contracts.md](docs/contracts.md) | – | [anas.md](docs/tasks/anas.md#part-1-it-works-by-hand) | ⬜ |
 | 2 | Achraf | Create the 3 VMs, the networks and the profiles | 1 | [achraf.md](docs/tasks/achraf.md#part-1-it-works-by-hand) | ⬜ |
 | 3 | Soulaimane | Start Wazuh | 1 | [soulaimane.md](docs/tasks/soulaimane.md#part-1-it-works-by-hand) | ⬜ |
 | 4 | Anas | Start Shuffle and IRIS | 1 | [anas.md](docs/tasks/anas.md#part-1-it-works-by-hand) | ⬜ |

@@ -8,7 +8,6 @@ Tick a box in the same pull request as the work. The order of the steps between 
 
 ## Part 1: it works by hand
 
-- [ ] Confirm `docs/contracts.md` with the team
 - [ ] Protect the `main` branch on GitHub (only the owner of the repository can do it)
 - [ ] Wazuh in `compose/wazuh/`, with memory limits
 - [ ] Wazuh agent connected
