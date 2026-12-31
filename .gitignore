@@ -1,0 +1,21 @@
+# Vagrant
+.vagrant/
+
+# Secrets that must never be in Git
+.env
+.vault_pass
+*.pem
+*.key
+
+# Files written by the deployment
+deploy.log
+state/
+
+# Python
+__pycache__/
+
+# Desktop files
+.directory
+
+# The professor's document
+Cahiers_des_charges_Master_S3.pdf
