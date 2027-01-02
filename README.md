@@ -6,16 +6,7 @@ A Security Operations Center (SOC) described entirely by files in Git. Every cha
 
 ## How it works
 
-```mermaid
-flowchart LR
-    PR["Pull request"] --> CI["CI tests"]
-    CI --> MAIN["main branch"]
-    MAIN --> DEPLOY["deploy.sh + Ansible"]
-    DEPLOY --> SOC["SOC updated"]
-    SOC --> ATTACKS["4 simulated attacks"]
-    ATTACKS -->|"alerts seen"| GOOD["Version kept"]
-    ATTACKS -->|"alert missing"| BACK["Automatic rollback"]
-```
+![A pull request passes the CI tests, reaches main and is deployed to the SOC. Four simulated attacks then run: if all alerts are seen the version is kept, otherwise an automatic rollback restores the last good version.](docs/diagrams/how-it-works.svg)
 
 Three virtual machines run on a laptop, in VirtualBox:
 
