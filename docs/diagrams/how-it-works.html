@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How SOC as Code works</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', system-ui, 'Segoe UI', sans-serif; background: #1c1b19; color: #f3f1ec; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; margin: 0 auto; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    h1 { font-family: 'Instrument Serif', Georgia, serif; font-size: 2rem; font-weight: 400; padding-left: 2.5rem; }
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <h1>How SOC as Code works</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 464" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="how-it-works-title how-it-works-desc">
+        <title id="how-it-works-title">How SOC as Code works</title>
+        <desc id="how-it-works-desc">A pull request passes CI tests, reaches main and is deployed to the SOC; four simulated attacks then decide whether the version is kept or automatically rolled back to the last good one.</desc>
+        <defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c8c3b8"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e89a5c"/></marker></defs>
+        <rect width="100%" height="100%" fill="#1c1b19"/>
+        <!-- Connectors -->
+        <line x1="224" y1="76" x2="272" y2="76" stroke="#c8c3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="456" y1="76" x2="504" y2="76" stroke="#c8c3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="688" y1="76" x2="736" y2="76" stroke="#c8c3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="224" y1="240" x2="272" y2="240" stroke="#c8c3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="456" y1="240" x2="504" y2="240" stroke="#c8c3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="688" y1="240" x2="736" y2="240" stroke="#c8c3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <path d="M828,112 V140 A8,8 0 0 1 820,148 H140 A8,8 0 0 0 132,156 V204" fill="none" stroke="#c8c3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="596" y1="296" x2="596" y2="352" stroke="#e89a5c" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+        <path d="M504,388 H140 A8,8 0 0 1 132,380 V276" fill="none" stroke="#e89a5c" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-accent)"/>
+        <!-- Connector labels -->
+        <rect x="694" y="216" width="32" height="16" rx="2" fill="#1c1b19"/>
+        <text x="710" y="228" fill="#c8c3b8" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
+        <rect x="608" y="312" width="24" height="16" rx="2" fill="#1c1b19"/>
+        <text x="620" y="324" fill="#e89a5c" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
+        <rect x="262" y="364" width="112" height="16" rx="2" fill="#1c1b19"/>
+        <text x="318" y="376" fill="#e89a5c" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, Consolas, monospace" text-anchor="middle" letter-spacing="0.06em">RESTORES SOC</text>
+        <!-- Nodes -->
+        <rect x="40" y="40" width="184" height="72" rx="20" fill="#1c1b19"/>
+        <rect x="40" y="40" width="184" height="72" rx="20" fill="rgba(243,241,236,0.03)" stroke="rgba(243,241,236,0.55)" stroke-width="1"/>
+        <text x="132" y="72" fill="#f3f1ec" font-size="16" font-weight="600" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="middle">Pull request</text>
+        <text x="132" y="92" fill="#c8c3b8" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, Consolas, monospace" text-anchor="middle">any change to the SOC</text>
+        <rect x="272" y="40" width="184" height="72" rx="6" fill="#1c1b19"/>
+        <rect x="272" y="40" width="184" height="72" rx="6" fill="#2a2824" stroke="rgba(243,241,236,0.55)" stroke-width="1"/>
+        <text x="364" y="72" fill="#f3f1ec" font-size="16" font-weight="600" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="middle">CI tests</text>
+        <text x="364" y="92" fill="#c8c3b8" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, Consolas, monospace" text-anchor="middle">GitHub Actions</text>
+        <rect x="504" y="40" width="184" height="72" rx="6" fill="#1c1b19"/>
+        <rect x="504" y="40" width="184" height="72" rx="6" fill="#2a2824" stroke="rgba(243,241,236,0.55)" stroke-width="1"/>
+        <text x="596" y="72" fill="#f3f1ec" font-size="16" font-weight="600" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="middle">main branch</text>
+        <text x="596" y="92" fill="#c8c3b8" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, Consolas, monospace" text-anchor="middle">what the SOC installs</text>
+        <rect x="736" y="40" width="184" height="72" rx="6" fill="#1c1b19"/>
+        <rect x="736" y="40" width="184" height="72" rx="6" fill="#2a2824" stroke="rgba(243,241,236,0.55)" stroke-width="1"/>
+        <text x="828" y="72" fill="#f3f1ec" font-size="16" font-weight="600" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="middle">Deploy</text>
+        <text x="828" y="92" fill="#c8c3b8" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, Consolas, monospace" text-anchor="middle">deploy.sh + Ansible</text>
+        <rect x="40" y="204" width="184" height="72" rx="6" fill="#1c1b19"/>
+        <rect x="40" y="204" width="184" height="72" rx="6" fill="#2a2824" stroke="rgba(243,241,236,0.55)" stroke-width="1"/>
+        <text x="132" y="236" fill="#f3f1ec" font-size="16" font-weight="600" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="middle">SOC updated</text>
+        <text x="132" y="256" fill="#c8c3b8" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, Consolas, monospace" text-anchor="middle">on the soc VM</text>
+        <rect x="272" y="204" width="184" height="72" rx="6" fill="#1c1b19"/>
+        <rect x="272" y="204" width="184" height="72" rx="6" fill="#2a2824" stroke="rgba(243,241,236,0.55)" stroke-width="1"/>
+        <text x="364" y="236" fill="#f3f1ec" font-size="16" font-weight="600" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="middle">Simulated attacks</text>
+        <text x="364" y="256" fill="#c8c3b8" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, Consolas, monospace" text-anchor="middle">4 attacks, target VM</text>
+        <polygon points="596,184 688,240 596,296 504,240" fill="#2a2824" stroke="rgba(243,241,236,0.55)" stroke-width="1"/>
+        <text x="596" y="236" fill="#f3f1ec" font-size="16" font-weight="600" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="middle">All alerts</text>
+        <text x="596" y="256" fill="#f3f1ec" font-size="16" font-weight="600" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="middle">seen?</text>
+        <rect x="736" y="204" width="184" height="72" rx="20" fill="#1c1b19"/>
+        <rect x="736" y="204" width="184" height="72" rx="20" fill="rgba(243,241,236,0.03)" stroke="rgba(243,241,236,0.55)" stroke-width="1"/>
+        <text x="828" y="236" fill="#f3f1ec" font-size="16" font-weight="600" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="middle">Version kept</text>
+        <text x="828" y="256" fill="#c8c3b8" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, Consolas, monospace" text-anchor="middle">saved as last_good</text>
+        <rect x="504" y="352" width="184" height="72" rx="6" fill="#1c1b19"/>
+        <rect x="504" y="352" width="184" height="72" rx="6" fill="rgba(232,154,92,0.10)" stroke="#e89a5c" stroke-width="1.5"/>
+        <text x="596" y="384" fill="#f3f1ec" font-size="16" font-weight="600" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="middle">Automatic rollback</text>
+        <text x="596" y="404" fill="#c8c3b8" font-size="12" font-weight="400" font-family="'Geist Mono', ui-monospace, Consolas, monospace" text-anchor="middle">back to last_good</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
